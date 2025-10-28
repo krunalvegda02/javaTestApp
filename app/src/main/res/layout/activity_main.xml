@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- App Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎯 Ad SDK Test App v1.0"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Professional Ad Testing Suite"
+            android:textSize="12sp"
+            android:textColor="#666"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- SDK Status -->
+        <TextView
+            android:id="@+id/tvSdkStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Initializing SDK..."
+            android:background="#E3F2FD"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#1976D2"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Coins Display -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="#FFD700"
+            android:padding="12dp"
+            android:layout_marginBottom="24dp"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💰 Coins: "
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#B8860B" />
+
+            <TextView
+                android:id="@+id/tvCoins"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#B8860B" />
+        </LinearLayout>
+
+        <!-- ========== BANNER ADS SECTION ========== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📱 BANNER ADS"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#4CAF50"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnLoadBanner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="▶️ Load Banner Ad"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#4CAF50"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCustomizeBanner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🎨 Customize Banner"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#388E3C"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Banner Container -->
+        <FrameLayout
+            android:id="@+id/bannerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:layout_marginBottom="32dp">
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Banner ad appears here"-->
+<!--                android:textColor="#BDBDBD"-->
+<!--                android:layout_gravity="center" /> -->
+        </FrameLayout>
+
+        <!-- ========== INTERSTITIAL ADS SECTION ========== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📺 INTERSTITIAL ADS"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2196F3"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnLoadInterstitial"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="▶️ Load Interstitial"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#2196F3"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnShowInterstitial"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="📺 Show Interstitial"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1976D2"
+            android:enabled="false"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCustomizeInterstitial"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🎨 Customize Theme"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1565C0"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ========== REWARDED ADS SECTION ========== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎁 REWARDED ADS"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#FF9800"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnLoadRewarded"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="▶️ Load Rewarded Ad"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#FF9800"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnShowRewarded"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🎬 Show Rewarded Ad"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#F57C00"
+            android:enabled="false"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnCustomizeRewarded"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🎨 Customize Theme"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="#E65100"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ========== UTILITIES SECTION ========== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙️ UTILITIES"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#666"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnResetCoins"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Reset Coins"
+            android:textSize="12sp"
+            android:backgroundTint="#757575"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ========== EVENT LOG SECTION ========== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📋 EVENT LOG"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#666"
+            android:layout_marginBottom="8dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvEventLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Logs appear here...\n"
+                android:textSize="11sp"
+                android:textColor="#424242"
+                android:fontFamily="monospace" />
+
+        </ScrollView>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+    </LinearLayout>
+
+</ScrollView>
