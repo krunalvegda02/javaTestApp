@@ -86,42 +86,32 @@
             android:textColor="#4CAF50"
             android:layout_marginBottom="12dp" />
 
-        <Button
-            android:id="@+id/btnLoadBanner"
+        <!-- ✅ Banner will be inserted here dynamically -->
+        <LinearLayout
+            android:id="@+id/bannerPlaceholder"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="▶️ Load Banner Ad"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:backgroundTint="#4CAF50"
-            android:layout_marginBottom="8dp" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="32dp" />
 
-        <Button
-            android:id="@+id/btnCustomizeBanner"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:text="🎨 Customize Banner"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:backgroundTint="#388E3C"
-            android:layout_marginBottom="12dp" />
 
         <!-- Banner Container -->
-        <FrameLayout
-            android:id="@+id/bannerContainer"
-            android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:background="#FFFFFF"
-            android:elevation="2dp"
-            android:layout_marginBottom="32dp">
+<!--        <FrameLayout-->
+<!--            android:id="@+id/bannerContainer"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="120dp"-->
+<!--            android:background="#FFFFFF"-->
+<!--            android:elevation="2dp"-->
+<!--            android:layout_marginBottom="32dp">-->
 
 <!--            <TextView-->
 <!--                android:layout_width="wrap_content"-->
 <!--                android:layout_height="wrap_content"-->
 <!--                android:text="Banner ad appears here"-->
 <!--                android:textColor="#BDBDBD"-->
-<!--                android:layout_gravity="center" /> -->
-        </FrameLayout>
+<!--                android:layout_gravity="center" />-->
+<!--        </FrameLayout>-->
 
         <!-- ========== INTERSTITIAL ADS SECTION ========== -->
         <TextView

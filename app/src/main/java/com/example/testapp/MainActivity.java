@@ -4,7 +4,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,10 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvSdkStatus;
     private TextView tvCoins;
     private TextView tvEventLog;
-
-    // Banner buttons
-    private Button btnLoadBanner;
-    private Button btnCustomizeBanner;
+    private LinearLayout bannerPlaceholder;
 
     // Interstitial buttons
     private Button btnLoadInterstitial;
@@ -47,8 +44,6 @@ public class MainActivity extends AppCompatActivity {
     // Utility buttons
     private Button btnResetCoins;
 
-    private FrameLayout bannerContainer;
-
     // Ad Components
     private BannerAdView bannerAdView;
     private InterstitialAd interstitialAd;
@@ -57,7 +52,6 @@ public class MainActivity extends AppCompatActivity {
     // State
     private int userCoins = 0;
     private StringBuilder eventLogBuilder = new StringBuilder();
-    private boolean bannerCustomized = false;
     private boolean interstitialCustomized = false;
     private boolean rewardedCustomized = false;
 
@@ -76,9 +70,6 @@ public class MainActivity extends AppCompatActivity {
         tvCoins = findViewById(R.id.tvCoins);
         tvEventLog = findViewById(R.id.tvEventLog);
 
-        btnLoadBanner = findViewById(R.id.btnLoadBanner);
-        btnCustomizeBanner = findViewById(R.id.btnCustomizeBanner);
-
         btnLoadInterstitial = findViewById(R.id.btnLoadInterstitial);
         btnShowInterstitial = findViewById(R.id.btnShowInterstitial);
         btnCustomizeInterstitial = findViewById(R.id.btnCustomizeInterstitial);
@@ -88,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
         btnCustomizeRewarded = findViewById(R.id.btnCustomizeRewarded);
 
         btnResetCoins = findViewById(R.id.btnResetCoins);
-        bannerContainer = findViewById(R.id.bannerContainer);
+        bannerPlaceholder = findViewById(R.id.bannerPlaceholder);
 
         btnShowInterstitial.setEnabled(false);
         btnShowRewarded.setEnabled(false);
@@ -114,7 +105,6 @@ public class MainActivity extends AppCompatActivity {
             updateStatus("❌ " + error);
             logEvent("❌ ERROR: " + error);
             showToast("❌ Failed to initialize");
-            Log.e(TAG, error, e);
         }
     }
 
@@ -125,20 +115,22 @@ public class MainActivity extends AppCompatActivity {
         logEvent("✅ All Ad instances initialized");
     }
 
-
-    // ========== BANNER AD INITIALIZATION ==========
+    // ✅ Banner Ad handled directly by SDK
     private void initializeBannerAd() {
         try {
-            bannerAdView = new BannerAdView(this);
+            logEvent("🧩 Initializing Banner via SDK");
 
+            bannerAdView = new BannerAdView(this);
+//
+            bannerAdView.setAdSize(AdSize.MEDIUM_RECTANGLE);
             bannerAdView.setAdListener(new AdEventListener.BannerAdListener() {
                 @Override
                 public void onAdLoaded() {
                     logEvent("✅ Banner: Loaded");
                     updateStatus("✅ Banner Loaded!");
                     runOnUiThread(() -> {
-                        bannerContainer.removeAllViews();
-                        bannerContainer.addView(bannerAdView);
+                        bannerPlaceholder.removeAllViews();
+                        bannerPlaceholder.addView(bannerAdView);
                     });
                 }
 
@@ -169,12 +161,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
 
-            // ✅ Choose one of your predefined sizes from AdSize
             bannerAdView.loadAd("banner-placement-001");
-
-
-
-            logEvent("✅ Banner: Initialized with auto-refresh");
+            logEvent("✅ Banner: Initialized through SDK");
 
         } catch (Exception e) {
             logEvent("❌ Banner Init Error: " + e.getMessage());
@@ -183,11 +171,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    // ========== INTERSTITIAL AD INITIALIZATION ==========
+    // ========== INTERSTITIAL AD ==========
     private void initializeInterstitialAd() {
         interstitialAd = new InterstitialAd(this);
-
-        // Apply default customization
         applyDefaultInterstitialCustomization();
 
         interstitialAd.setAdListener(new AdEventListener.InterstitialAdListener() {
@@ -235,8 +221,6 @@ public class MainActivity extends AppCompatActivity {
                 btnShowInterstitial.setEnabled(false);
             }
         });
-
-        logEvent("✅ Interstitial: Initialized");
     }
 
     private void applyDefaultInterstitialCustomization() {
@@ -244,7 +228,6 @@ public class MainActivity extends AppCompatActivity {
                 new InterstitialAd.InterstitialAdCustomization();
         customization.titleText = "Sponsored Ad";
         customization.bodyText = "Check out this amazing offer!";
-//        customization.clickButtonText = "Learn More";
         customization.ctaBackgroundColor = Color.parseColor("#1E88E5");
         interstitialAd.setCustomization(customization);
     }
@@ -254,17 +237,14 @@ public class MainActivity extends AppCompatActivity {
                 new InterstitialAd.InterstitialAdCustomization();
         customization.titleText = "Premium Offer";
         customization.bodyText = "Limited time exclusive deal!";
-//        customization.clickButtonText = "Claim Now";
         customization.ctaBackgroundColor = Color.parseColor("#FF5722");
         interstitialAd.setCustomization(customization);
         logEvent("🎨 Interstitial: Orange theme applied");
     }
 
-    // ========== REWARDED AD INITIALIZATION ==========
+    // ========== REWARDED AD ==========
     private void initializeRewardedAd() {
         rewardedAd = new RewardedAd(this);
-
-        // Apply default customization
         applyDefaultRewardedCustomization();
 
         rewardedAd.setAdListener(new AdEventListener.RewardedAdListener() {
@@ -332,8 +312,6 @@ public class MainActivity extends AppCompatActivity {
                 updateStatus("✅ Video Complete");
             }
         });
-
-        logEvent("✅ Rewarded: Initialized");
     }
 
     private void applyDefaultRewardedCustomization() {
@@ -360,45 +338,15 @@ public class MainActivity extends AppCompatActivity {
 
     // ========== BUTTON LISTENERS ==========
     private void setupButtonListeners() {
-        // BANNER BUTTONS
-        btnLoadBanner.setOnClickListener(v -> {
-            if (bannerAdView == null) {
-                showToast("❌ Banner not initialized");
-                return;
-            }
-            logEvent("👆 User: Load Banner");
-            updateStatus("⏳ Loading Banner...");
-            bannerAdView.loadAd("banner-placement-001");
-        });
-
-        btnCustomizeBanner.setOnClickListener(v -> {
-            if (bannerAdView == null) {
-                showToast("❌ Banner not initialized");
-                return;
-            }
-            if (bannerCustomized) {
-//                applyDefaultBannerCustomization();
-                bannerCustomized = false;
-                showToast("🎨 Default theme applied");
-            } else {
-//                applyCustomBannerTheme();
-                bannerCustomized = true;
-            }
-        });
-
-        // INTERSTITIAL BUTTONS
+        // INTERSTITIAL
         btnLoadInterstitial.setOnClickListener(v -> {
-            if (interstitialAd == null) {
-                showToast("❌ Interstitial not initialized");
-                return;
-            }
             logEvent("👆 User: Load Interstitial");
             updateStatus("⏳ Loading Interstitial...");
             interstitialAd.loadAd("interstitial-placement-001");
         });
 
         btnShowInterstitial.setOnClickListener(v -> {
-            if (interstitialAd == null || !interstitialAd.isLoaded()) {
+            if (!interstitialAd.isLoaded()) {
                 showToast("❌ Ad not loaded");
                 return;
             }
@@ -407,10 +355,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnCustomizeInterstitial.setOnClickListener(v -> {
-            if (interstitialAd == null) {
-                showToast("❌ Interstitial not initialized");
-                return;
-            }
             if (interstitialCustomized) {
                 applyDefaultInterstitialCustomization();
                 interstitialCustomized = false;
@@ -421,19 +365,15 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // REWARDED BUTTONS
+        // REWARDED
         btnLoadRewarded.setOnClickListener(v -> {
-            if (rewardedAd == null) {
-                showToast("❌ Rewarded not initialized");
-                return;
-            }
             logEvent("👆 User: Load Rewarded");
             updateStatus("⏳ Loading Rewarded...");
             rewardedAd.loadAd("rewarded-placement-001");
         });
 
         btnShowRewarded.setOnClickListener(v -> {
-            if (rewardedAd == null || !rewardedAd.isLoaded()) {
+            if (!rewardedAd.isLoaded()) {
                 showToast("❌ Ad not loaded");
                 return;
             }
@@ -442,10 +382,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnCustomizeRewarded.setOnClickListener(v -> {
-            if (rewardedAd == null) {
-                showToast("❌ Rewarded not initialized");
-                return;
-            }
             if (rewardedCustomized) {
                 applyDefaultRewardedCustomization();
                 rewardedCustomized = false;
@@ -456,7 +392,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // UTILITY BUTTONS
+        // RESET
         btnResetCoins.setOnClickListener(v -> {
             userCoins = 0;
             updateCoinsDisplay();
@@ -466,12 +402,9 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // ========== UTILITY METHODS ==========
+    // UTILITIES
     private void updateStatus(String message) {
-        runOnUiThread(() -> {
-            tvSdkStatus.setText(message);
-            Log.i(TAG, message);
-        });
+        runOnUiThread(() -> tvSdkStatus.setText(message));
     }
 
     private void updateCoinsDisplay() {
@@ -483,24 +416,13 @@ public class MainActivity extends AppCompatActivity {
         String logLine = "[" + timestamp + "] " + message;
 
         eventLogBuilder.append(logLine).append("\n");
-
-        runOnUiThread(() -> {
-            tvEventLog.setText(eventLogBuilder.toString());
-            tvEventLog.post(() -> {
-                int scrollAmount = tvEventLog.getLayout().getLineTop(tvEventLog.getLineCount()) - tvEventLog.getHeight();
-                if (scrollAmount > 0) {
-                    tvEventLog.scrollTo(0, scrollAmount);
-                }
-            });
-        });
+        runOnUiThread(() -> tvEventLog.setText(eventLogBuilder.toString()));
 
         Log.d(TAG, logLine);
     }
 
     private void showToast(String message) {
-        runOnUiThread(() ->
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-        );
+        runOnUiThread(() -> Toast.makeText(this, message, Toast.LENGTH_SHORT).show());
     }
 
     @Override
@@ -508,7 +430,6 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
         logEvent("🛑 App: Destroying - Cleaning up");
 
-//        if (bannerAdView != null) bannerAdView.destroy();
         if (interstitialAd != null) interstitialAd.destroy();
         if (rewardedAd != null) rewardedAd.destroy();
     }
